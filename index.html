@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- =====================================================
+       홈 (index.html) — 사이트 첫 화면
+       ===================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 검색 결과·카톡 공유 시 보이는 제목과 설명 -->
+  <title>디랩코딩 해운대캠퍼스 | 초·중·고 코딩 · 로봇 · AI · 발명</title>
+  <meta name="description" content="2012년부터 해운대에서 초·중·고 학생들과 코딩, 로봇, AI, 발명 프로젝트를 이어온 디랩코딩 해운대캠퍼스입니다. 상담 051-959-4100">
+  <meta property="og:title" content="디랩코딩 해운대캠퍼스">
+  <meta property="og:description" content="생각을 코드로, 코드를 세상의 해결책으로. 상담 051-959-4100">
+  <!-- 카톡 공유 썸네일: images 폴더에 og-image.jpg(1200×630)를 넣으면 표시됩니다 -->
+  <meta property="og:image" content="images/og-image.jpg">
+
+  <!-- 글꼴 불러오기 (구글 폰트) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- 공통 스타일 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 검색엔진용 학원 정보 (구글 지도·검색에 주소·전화·운영시간이 잘 잡히게 도와줌)
+       운영시간이 바뀌면 여기와 contact.html, 각 페이지 푸터를 같이 고쳐 주세요. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "디랩코딩 해운대캠퍼스",
+    "telephone": "+82-51-959-4100",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "세실로 79 대교사옥 7층",
+      "addressLocality": "해운대구",
+      "addressRegion": "부산광역시",
+      "addressCountry": "KR"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday",   "opens": "13:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "13:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday",  "opens": "13:00", "closes": "21:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday",    "opens": "13:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday",  "opens": "10:00", "closes": "18:00" }
+    ]
+  }
+  </script>
+</head>
+
+<!-- data-page="home" → js가 상단 메뉴 중 '홈'에 표시를 붙임 (로고가 홈 역할) -->
+<body data-page="home">
+
+  <!-- =====================================================
+       헤더 — 모든 페이지 같은 코드
+       · 윗줄: 로고 + 전화 상담 버튼
+       · 아랫줄: 메뉴 탭 (누르면 해당 페이지로 이동)
+       ※ 메뉴를 바꾸면 7개 HTML 파일(index·consult·roadmap·programs·tuition·news·contact)의 이 부분을 똑같이 고쳐 주세요.
+       ※ 각 탭의 data-page 이름 = 그 페이지 <body data-page="…"> 이름
+         → js/main.js가 지금 보고 있는 탭에 주황 밑줄을 붙여 줍니다.
+       ===================================================== -->
+  <header class="header">
+    <!-- 윗줄: 로고 + 상담 전화 -->
+    <div class="container header__top">
+      <a href="index.html" class="logo" aria-label="디랩코딩 해운대캠퍼스 홈">
+        <span class="logo__mark">D·LAB</span>
+        <span class="logo__text">CODING · 해운대캠퍼스</span>
+      </a>
+      <a href="tel:051-959-4100" class="btn header__call">상담 051-959-4100</a>
+    </div>
+
+    <!-- 아랫줄: 메뉴 탭 (휴대폰에서는 옆으로 밀어서 봄) -->
+    <nav class="tabs" aria-label="주 메뉴">
+      <ul class="container tabs__list">
+        <li><a href="consult.html"  class="tab" data-page="consult">상담 안내</a></li>
+        <li><a href="roadmap.html"  class="tab" data-page="roadmap">교육과정</a></li>
+        <li><a href="programs.html" class="tab" data-page="programs">프로그램</a></li>
+        <li><a href="tuition.html"  class="tab" data-page="tuition">교습비</a></li>
+        <li><a href="news.html"     class="tab" data-page="news">수상·합격</a></li>
+        <li><a href="contact.html"  class="tab" data-page="contact">오시는 길</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- =====================================================
+         1. 히어로 — 첫 화면 큰 제목 + 상담 카드
+         ===================================================== -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <div class="hero__bar" aria-hidden="true"></div>
+          <h1 class="hero__title">생각을 코드로,<br>코드를 <em>세상의 해결책</em>으로</h1>
+          <p class="hero__desc">2012년부터 해운대에서 초·중·고 학생들과 코딩, 로봇, AI, 발명 프로젝트를 이어오고 있습니다. 정답이 정해지지 않은 세상에서 스스로 질문하고 답을 찾아가는 아이로 함께 키웁니다.</p>
+        </div>
+
+        <!-- 오른쪽 상담 카드 -->
+        <div class="contact-card">
+          <p class="contact-card__label">체험 수업 · 상담 문의</p>
+          <a href="tel:051-959-4100" class="contact-card__tel">051-959-4100</a>
+          <a href="consult.html" class="btn">상담 안내 보기</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         2. 최근 소식 — 홈에는 최신 3개만. 전체는 news.html
+         ※ 사진은 images 폴더에 넣고 .img-placeholder div를
+           <img src="images/파일명.jpg" alt="설명">으로 바꾸세요.
+         ===================================================== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">최근 소식</h2>
+        <p class="section-lead">2026년 우리 아이들의 도전과 결과입니다.</p>
+
+        <div class="news-cards">
+          <!-- 소식 카드 1 -->
+          <article>
+            <img class="news-card__img" src="images/2026-postech.jpg" alt="POSTECH 영재기업인교육원 최종 합격 축하 이미지">
+            <h3 class="news-card__title">POSTECH 차세대영재기업인교육원 제18기 최종 합격</h3>
+            <p class="news-card__meta">김0윤(중1) · 전국 80여 명 선발</p>
+          </article>
+          <!-- 소식 카드 2 -->
+          <article>
+            <img class="news-card__img" src="images/2026-lg-ai-camp.jpg" alt="LG AI 청소년 캠프 최종 합격 축하 이미지">
+            <h3 class="news-card__title">LG AI 청소년캠프 4기 최종 합격</h3>
+            <p class="news-card__meta">이0민 · 최0준(중2) · 서울대 교육과정 합격자 100명 선발</p>
+          </article>
+          <!-- 소식 카드 3 -->
+          <article>
+            <img class="news-card__img" src="images/2026-roborave-taiwan.jpg" alt="RoboRAVE 대만오픈 시상식에서 태극기와 상장을 든 학생들">
+            <h3 class="news-card__title">RoboRAVE 대만오픈 SumoBots 종합 2위</h3>
+            <p class="news-card__meta">국제 로봇대회 · 출전 2팀 모두 조별 1위</p>
+          </article>
+        </div>
+
+        <p style="margin-top: 32px;"><a href="news.html" class="btn">수상·합격 전체 보기</a></p>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         3. 프로그램 미리보기 — 카드를 누르면 programs.html로 이동
+         ===================================================== -->
+    <section class="section section--gray">
+      <div class="container">
+        <h2 class="section-title">프로그램</h2>
+        <p class="section-lead">아이의 나이와 관심, 목표에 맞춰 시작합니다.</p>
+
+        <div class="grid-cards">
+          <a href="programs.html#basic" class="grid-card">
+            <span class="label">유아 · 초등</span>
+            <h3>레고 · 로봇 코딩</h3>
+            <p>만들고 움직이며 코딩과 공학의 원리를 익힙니다.</p>
+          </a>
+          <a href="programs.html#classes" class="grid-card">
+            <span class="label">초등 · 중등</span>
+            <h3>프로젝트 · 알고리즘</h3>
+            <p>공모전 프로젝트와 알고리즘으로 실력을 쌓습니다.</p>
+          </a>
+          <a href="programs.html#classes" class="grid-card">
+            <span class="label">영재원 · 입시</span>
+            <h3>영재원 · 입시 대비</h3>
+            <p>정보·발명 영재원과 진학을 목표로 준비합니다.</p>
+          </a>
+          <a href="programs.html#research" class="grid-card">
+            <span class="label">초 · 중 · 고</span>
+            <h3>연구반</h3>
+            <p>실생활 문제로 제품을 개발하고 특허 출원까지 경험합니다.</p>
+          </a>
+          <a href="programs.html#leaders" class="grid-card">
+            <span class="label">초 · 중 · 고</span>
+            <h3>리더스</h3>
+            <p>진로·진학·학습을 잇는 장기 포트폴리오 멘토링입니다.</p>
+          </a>
+          <a href="roadmap.html" class="grid-card">
+            <span class="label">교육과정</span>
+            <h3>단계별 성장 로드맵 →</h3>
+            <p>초등 탐색부터 고등 연구·특허까지 이어지는 과정을 확인하세요.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         4. 홍보 문구 띠 — 인스타그램 게시물 문구에서 가져옴
+         ===================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="slogans">
+          <p class="slogan">폰은 노는 도구,<br><em>만드는 도구</em>도 돼요</p>
+          <p class="slogan">실수를 고치는 힘,<br><em>코딩으로</em> 키워요</p>
+          <p class="slogan">틀려도 다시,<br><em>고치는 힘</em>을 키워요</p>
+          <p class="slogan">원리를 알면<br><em>코딩이 쉬워져요</em></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       푸터 (맨 아래 학원 정보) — 5개 페이지 모두 같은 코드
+       ※ 학원 등록번호·교습과목은 학원법상 표시 정보입니다.
+       ===================================================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p><strong>디랩코딩 해운대학원</strong> (디랩코딩 해운대캠퍼스)</p>
+        <p>학원등록번호 제2726호 · 교습과목 정보 교구(로봇, 코딩, 발명, 인공지능교육)</p>
+        <p>부산광역시 해운대구 세실로 79 대교사옥 7층 · 상담 051-959-4100</p>
+      </div>
+      <div>
+        <p><a href="https://www.instagram.com/dlab_haeundae/" target="_blank" rel="noopener">Instagram</a> · <a href="http://pf.kakao.com/_TZgVn" target="_blank" rel="noopener">카카오채널</a></p>
+        <p>© <span class="js-year">2026</span> 디랩코딩 해운대캠퍼스</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 공통 스크립트 (메뉴 표시·모바일 메뉴·연도) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

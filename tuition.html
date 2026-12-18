@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- =====================================================
+       교습비 (tuition.html) — 교육청 신고 기준 교습비 표
+       ※ 학원은 홈페이지에 교습비를 게시해야 하므로 이 페이지는 지우지 마세요.
+       ===================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>교습비 | 디랩코딩 해운대캠퍼스</title>
+  <meta name="description" content="디랩코딩 해운대캠퍼스 반별 교습비와 수업 시간 — 교육청 신고 기준. 상담 051-959-4100">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="tuition">
+
+  
+  <!-- =====================================================
+       헤더 — 모든 페이지 같은 코드
+       · 윗줄: 로고 + 전화 상담 버튼
+       · 아랫줄: 메뉴 탭 (누르면 해당 페이지로 이동)
+       ※ 메뉴를 바꾸면 7개 HTML 파일(index·consult·roadmap·programs·tuition·news·contact)의 이 부분을 똑같이 고쳐 주세요.
+       ※ 각 탭의 data-page 이름 = 그 페이지 <body data-page="…"> 이름
+         → js/main.js가 지금 보고 있는 탭에 주황 밑줄을 붙여 줍니다.
+       ===================================================== -->
+  <header class="header">
+    <!-- 윗줄: 로고 + 상담 전화 -->
+    <div class="container header__top">
+      <a href="index.html" class="logo" aria-label="디랩코딩 해운대캠퍼스 홈">
+        <span class="logo__mark">D·LAB</span>
+        <span class="logo__text">CODING · 해운대캠퍼스</span>
+      </a>
+      <a href="tel:051-959-4100" class="btn header__call">상담 051-959-4100</a>
+    </div>
+
+    <!-- 아랫줄: 메뉴 탭 (휴대폰에서는 옆으로 밀어서 봄) -->
+    <nav class="tabs" aria-label="주 메뉴">
+      <ul class="container tabs__list">
+        <li><a href="consult.html"  class="tab" data-page="consult">상담 안내</a></li>
+        <li><a href="roadmap.html"  class="tab" data-page="roadmap">교육과정</a></li>
+        <li><a href="programs.html" class="tab" data-page="programs">프로그램</a></li>
+        <li><a href="tuition.html"  class="tab" data-page="tuition">교습비</a></li>
+        <li><a href="news.html"     class="tab" data-page="news">수상·합격</a></li>
+        <li><a href="contact.html"  class="tab" data-page="contact">오시는 길</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- ===== 페이지 제목 ===== -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title">교습비</h1>
+        <p class="page-hero__desc">교육청 교습비(교습반) 신고 내역 기준으로 안내합니다.</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         5. 교습비 안내 — 교육청 신고 내역 기준
+         ※ 금액이 바뀌면 이 표만 고치면 됩니다.
+           (학원은 홈페이지에 교습비를 게시해야 하므로 지우지 마세요)
+         ===================================================== -->
+    <section class="section" id="tuition">
+      <div class="container">
+        <h2 class="section-title">반별 교습비</h2>
+        <p class="section-lead">교육청 교습비(교습반) 신고 내역 기준 · 월 4.2주 기준</p>
+
+        <div class="table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>교습반</th>
+                <th>정원</th>
+                <th>수업 시간</th>
+                <th>월 총 교습시간</th>
+                <th style="text-align:right">교습비(월)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>P. 프로젝트 · 공모전</td><td>8명</td><td>주 1회 110분</td><td>462분</td><td class="num">220,000원</td></tr>
+              <tr><td>A. 알고리즘</td><td>8명</td><td>주 1회 110분</td><td>462분</td><td class="num">250,000원</td></tr>
+              <tr><td>G. 영재원</td><td>8명</td><td>주 1회 110분</td><td>462분</td><td class="num">280,000원</td></tr>
+              <tr><td>E. 입시</td><td>8명</td><td>주 1회 110분</td><td>462분</td><td class="num">300,000원</td></tr>
+              <tr><td>연구반 1</td><td>12명</td><td>주 1회 180분</td><td>756분</td><td class="num">150,000원</td></tr>
+              <tr><td>연구반 2</td><td>12명</td><td>주 1회 180분</td><td>756분</td><td class="num">330,000원</td></tr>
+              <tr><td>리더스 1</td><td>12명</td><td>주 1회 180분</td><td>756분</td><td class="num">180,000원</td></tr>
+              <tr><td>리더스 2</td><td>12명</td><td>주 1회 180분</td><td>756분</td><td class="num">200,000원</td></tr>
+              <tr><td>리더스 3</td><td>12명</td><td>주 1회 240분</td><td>1,008분</td><td class="num">280,000원</td></tr>
+              <tr><td>1:1 추가수업 1</td><td>1명</td><td>주 1회 40분</td><td>168분</td><td class="num">30,000원</td></tr>
+              <tr><td>1:1 추가수업 2</td><td>1명</td><td>주 1회 60분</td><td>252분</td><td class="num">30,000원</td></tr>
+              <tr><td>1:1 추가수업 3</td><td>1명</td><td>주 1회 70분</td><td>294분</td><td class="num">30,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">※ 반 배정과 시간표는 상담 후 안내드립니다. 상담 051-959-4100</p>
+      </div>
+    </section>
+
+
+  </main>
+
+
+  <!-- ===== 푸터: index.html과 동일 (수정 시 5개 파일 모두) ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p><strong>디랩코딩 해운대학원</strong> (디랩코딩 해운대캠퍼스)</p>
+        <p>학원등록번호 제2726호 · 교습과목 정보 교구(로봇, 코딩, 발명, 인공지능교육)</p>
+        <p>부산광역시 해운대구 세실로 79 대교사옥 7층 · 상담 051-959-4100</p>
+      </div>
+      <div>
+        <p><a href="https://www.instagram.com/dlab_haeundae/" target="_blank" rel="noopener">Instagram</a> · <a href="http://pf.kakao.com/_TZgVn" target="_blank" rel="noopener">카카오채널</a></p>
+        <p>© <span class="js-year">2026</span> 디랩코딩 해운대캠퍼스</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

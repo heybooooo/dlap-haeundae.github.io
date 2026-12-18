@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- =====================================================
+       프로그램 (programs.html) — 반별 수업 소개 (교습비 표는 tuition.html)
+       ===================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>프로그램 | 디랩코딩 해운대캠퍼스</title>
+  <meta name="description" content="디랩코딩 해운대캠퍼스 프로그램 — 레고·로봇 코딩, 프로젝트·알고리즘, 영재원·입시, 연구반, 리더스. 교습비 안내.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="programs">
+
+  <!-- =====================================================
+       헤더 — 모든 페이지 같은 코드
+       · 윗줄: 로고 + 전화 상담 버튼
+       · 아랫줄: 메뉴 탭 (누르면 해당 페이지로 이동)
+       ※ 메뉴를 바꾸면 7개 HTML 파일(index·consult·roadmap·programs·tuition·news·contact)의 이 부분을 똑같이 고쳐 주세요.
+       ※ 각 탭의 data-page 이름 = 그 페이지 <body data-page="…"> 이름
+         → js/main.js가 지금 보고 있는 탭에 주황 밑줄을 붙여 줍니다.
+       ===================================================== -->
+  <header class="header">
+    <!-- 윗줄: 로고 + 상담 전화 -->
+    <div class="container header__top">
+      <a href="index.html" class="logo" aria-label="디랩코딩 해운대캠퍼스 홈">
+        <span class="logo__mark">D·LAB</span>
+        <span class="logo__text">CODING · 해운대캠퍼스</span>
+      </a>
+      <a href="tel:051-959-4100" class="btn header__call">상담 051-959-4100</a>
+    </div>
+
+    <!-- 아랫줄: 메뉴 탭 (휴대폰에서는 옆으로 밀어서 봄) -->
+    <nav class="tabs" aria-label="주 메뉴">
+      <ul class="container tabs__list">
+        <li><a href="consult.html"  class="tab" data-page="consult">상담 안내</a></li>
+        <li><a href="roadmap.html"  class="tab" data-page="roadmap">교육과정</a></li>
+        <li><a href="programs.html" class="tab" data-page="programs">프로그램</a></li>
+        <li><a href="tuition.html"  class="tab" data-page="tuition">교습비</a></li>
+        <li><a href="news.html"     class="tab" data-page="news">수상·합격</a></li>
+        <li><a href="contact.html"  class="tab" data-page="contact">오시는 길</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- ===== 페이지 제목 ===== -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title">프로그램</h1>
+        <p class="page-hero__desc">만드는 즐거움에서 시작해 대회, 연구, 진로까지 이어지는 수업입니다.</p>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         1. 기초 과정 (id="basic" → 홈 카드에서 바로 이동)
+         ===================================================== -->
+    <section class="section" id="basic">
+      <div class="container">
+        <h2 class="section-title">기초 · 탐색 과정</h2>
+        <p class="section-lead">손으로 만들고 움직여 보며 코딩과 친해집니다.</p>
+
+        <div class="grid-cards grid-cards--2">
+          <div class="grid-card">
+            <span class="label">유아 · 초등</span>
+            <h3>레고 브릭 · 레고 로봇</h3>
+            <p>레고 브릭과 로봇으로 구조와 움직임의 원리를 익힙니다.</p>
+          </div>
+          <div class="grid-card">
+            <span class="label">초등</span>
+            <h3>블록 코딩 · 레고 스파이크</h3>
+            <p>스파이크로 센서와 모터를 제어하며 문제를 순서대로 해결하는 법을 배웁니다.</p>
+          </div>
+          <div class="grid-card">
+            <span class="label">초등 · 중등</span>
+            <h3>피지컬 컴퓨팅</h3>
+            <p>마이크로비트, 아두이노, 코드론 드론, AI 카메라(허스키렌즈)로 실제로 동작하는 장치를 만듭니다.</p>
+          </div>
+          <div class="grid-card">
+            <span class="label">중등 · 고등</span>
+            <h3>텍스트 코딩 · AI</h3>
+            <p>파이썬, 앱 인벤터, 티처블 머신으로 프로그램과 AI 결과물을 만듭니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         2. 정규반 (id="classes") — 교습비 신고 내역 기준 반 구성
+         ===================================================== -->
+    <section class="section section--gray" id="classes">
+      <div class="container">
+        <h2 class="section-title">정규반</h2>
+        <p class="section-lead">목표에 맞춰 반을 나누어 소수 정원으로 운영합니다.</p>
+
+        <div class="grid-cards grid-cards--2">
+          <div class="grid-card">
+            <span class="label">P반</span>
+            <h3>프로젝트 · 공모전</h3>
+            <p>주제를 정해 결과물을 완성하고 공모전에 도전합니다.</p>
+          </div>
+          <div class="grid-card">
+            <span class="label">A반</span>
+            <h3>알고리즘</h3>
+            <p>문제를 논리적으로 쪼개고 효율적으로 푸는 힘을 기릅니다.</p>
+          </div>
+          <div class="grid-card">
+            <span class="label">G반</span>
+            <h3>영재원 대비</h3>
+            <p>정보·발명 영재원 선발을 목표로 준비합니다.</p>
+          </div>
+          <div class="grid-card">
+            <span class="label">E반</span>
+            <h3>입시</h3>
+            <p>특목고·특성화고 등 진학 목표에 맞춘 포트폴리오와 준비를 돕습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         3. 연구반 (id="research")
+         ===================================================== -->
+    <section class="section" id="research">
+      <div class="container">
+        <h2 class="section-title">연구반</h2>
+        <p class="section-lead">새로운 아이디어로 제품을 개발하고 특허 출원까지 경험하며, 창업과 기업가 정신을 익힙니다.</p>
+
+        <!-- 진행 과정: 번호(01, 02…)는 CSS가 자동으로 붙임 -->
+        <ol class="process">
+          <li><strong>주제 찾기</strong><br>실생활 문제를 브레인스토밍하고 투표로 정합니다.</li>
+          <li><strong>설계 · 제작</strong><br>3D프린터와 레이저커팅기로 직접 만듭니다.</li>
+          <li><strong>구현 · 코딩</strong><br>아두이노 · 스파이크 · 마이크로비트로 작동시킵니다.</li>
+          <li><strong>발표</strong><br>PPT를 준비해 성과발표회에서 발표합니다.</li>
+          <li><strong>특허 · 대회</strong><br>특허 출원과 발명·창업 대회에 도전합니다.</li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         4. 리더스 (id="leaders")
+         ===================================================== -->
+    <section class="section section--dark" id="leaders">
+      <div class="container">
+        <h2 class="section-title">리더스</h2>
+        <p class="section-lead">진로 · 진학 · 학습을 하나로 잇는 장기 포트폴리오 멘토링입니다.</p>
+        <div class="slogans">
+          <p class="slogan" style="background:#2A2A2A">진로 탐색과<br><em>포트폴리오</em> 관리</p>
+          <p class="slogan" style="background:#2A2A2A">대회 · 캠프 · 영재원<br><em>도전 설계</em></p>
+          <p class="slogan" style="background:#2A2A2A">탐구보고서와<br><em>발표 역량</em></p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         5. 교습비 바로가기 — 교습비 표는 tuition.html에 따로 있음
+         ===================================================== -->
+    <section class="section">
+      <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px;">
+        <div>
+          <h2 class="section-title">반별 교습비가 궁금하신가요?</h2>
+          <p class="section-lead" style="margin:0;">교육청 신고 기준 교습비와 수업 시간을 한눈에 볼 수 있어요.</p>
+        </div>
+        <a href="tuition.html" class="btn">교습비 보기 →</a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ===== 푸터: index.html과 동일 (수정 시 5개 파일 모두) ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p><strong>디랩코딩 해운대학원</strong> (디랩코딩 해운대캠퍼스)</p>
+        <p>학원등록번호 제2726호 · 교습과목 정보 교구(로봇, 코딩, 발명, 인공지능교육)</p>
+        <p>부산광역시 해운대구 세실로 79 대교사옥 7층 · 상담 051-959-4100</p>
+      </div>
+      <div>
+        <p><a href="https://www.instagram.com/dlab_haeundae/" target="_blank" rel="noopener">Instagram</a> · <a href="http://pf.kakao.com/_TZgVn" target="_blank" rel="noopener">카카오채널</a></p>
+        <p>© <span class="js-year">2026</span> 디랩코딩 해운대캠퍼스</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

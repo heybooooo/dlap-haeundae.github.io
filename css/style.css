@@ -1,0 +1,430 @@
+/* =========================================================
+   디랩코딩 해운대캠퍼스 웹사이트 — 공통 스타일시트
+   ---------------------------------------------------------
+   · 모든 페이지(index, programs, roadmap, news, contact)가
+     이 파일 하나를 같이 씁니다.
+   · 색·글꼴·간격을 바꾸고 싶으면 맨 위 ":root" 변수만
+     고치면 사이트 전체에 한 번에 적용됩니다.
+   · 순서: 1.변수 → 2.기본 → 3.공통 레이아웃 → 4.헤더 →
+           5.히어로 → 6.섹션별 → 7.푸터 → 8.모바일
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. 디자인 변수 (색상 · 글꼴 · 크기)
+   --------------------------------------------------------- */
+:root {
+  /* 브랜드 주황 — 로고 색. 큰 장식·굵은 선에 사용 */
+  --orange: #E9552B;
+  /* 진한 주황 — 흰 바탕 위 작은 글씨·버튼용 (글자가 잘 읽히도록 조금 어둡게) */
+  --orange-deep: #C8431C;
+  /* 밝은 주황 — 검정 바탕 위 강조 글씨용 */
+  --orange-light: #F27548;
+  /* 연한 주황 — 단계 표시 등 보조 장식 */
+  --orange-pale: #F4B39C;
+
+  /* 검정 계열 — 헤더·히어로·푸터 배경 */
+  --black: #1C1C1C;
+  --black-deep: #111111;
+
+  /* 글자 색 */
+  --text: #1C1C1C;        /* 본문 제목 */
+  --text-sub: #555555;    /* 본문 설명 */
+  --text-on-dark: #CFCFCF;/* 검정 배경 위 설명 글씨 */
+
+  /* 배경·선 색 */
+  --bg: #FFFFFF;
+  --bg-gray: #F5F5F5;     /* 회색 섹션 배경 */
+  --line: #DDDDDD;        /* 표·카드 테두리 */
+
+  /* 글꼴 — 구글 폰트 IBM Plex Sans KR (각 HTML <head>에서 불러옴) */
+  --font: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+  /* 콘텐츠 최대 너비 — 화면이 넓어도 이 폭 안에 정렬 */
+  --max: 1160px;
+}
+
+
+/* ---------------------------------------------------------
+   2. 기본 설정 (브라우저 기본값 정리)
+   --------------------------------------------------------- */
+* { box-sizing: border-box; }               /* 패딩이 너비에 포함되도록 */
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  word-break: keep-all;                     /* 한글 단어 중간에서 줄바꿈 방지 */
+}
+
+img { max-width: 100%; display: block; }   /* 이미지가 칸을 넘치지 않게 */
+
+a { color: var(--orange-deep); }
+a:hover { color: #9E3414; }
+
+h1, h2, h3, p { margin: 0; }
+
+
+/* ---------------------------------------------------------
+   3. 공통 레이아웃 도구
+   --------------------------------------------------------- */
+
+/* 가운데 정렬 컨테이너 — 거의 모든 섹션 안쪽에 사용 */
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 섹션 위아래 여백 */
+.section { padding: 96px 0; }
+.section--gray { background: var(--bg-gray); }   /* 회색 배경 섹션 */
+.section--dark { background: var(--black); color: #fff; }  /* 검정 배경 섹션 */
+
+/* 섹션 제목 (예: "프로그램") */
+.section-title {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+/* 섹션 제목 아래 한 줄 설명 */
+.section-lead {
+  color: var(--text-sub);
+  margin-bottom: 40px;
+}
+.section--dark .section-lead { color: var(--text-on-dark); }
+
+/* 작은 주황 라벨 (예: "유아 · 초등") */
+.label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--orange-deep);
+  margin-bottom: 12px;
+}
+
+/* 버튼 — 기본(주황) */
+.btn {
+  display: inline-block;
+  padding: 14px 26px;
+  background: var(--orange-deep);           /* 흰 글씨가 잘 읽히도록 진한 주황 */
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+.btn:hover { background: #A83614; color: #fff; }
+
+/* 버튼 — 테두리만 있는 보조 버튼 */
+.btn--line {
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+}
+.btn--line:hover { background: rgba(255,255,255,.08); color: inherit; }
+
+/* 사진이 들어갈 자리 표시용 회색 박스
+   → 실제 사진을 넣을 때는 이 div를 <img src="images/파일명.jpg" alt="설명">로 바꾸면 됩니다. */
+.img-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;                      /* 인스타 홍보 이미지(1080×1350) 비율 */
+  background: #F2EFED;
+  color: #85807C;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.img-placeholder--wide { aspect-ratio: 16 / 9; }
+
+
+/* ---------------------------------------------------------
+   4. 헤더 (윗줄 로고 + 아랫줄 메뉴 탭) — 모든 페이지 공통
+   --------------------------------------------------------- */
+.header { background: var(--black); color: #fff; }
+
+/* 4-1. 윗줄: 로고(왼쪽) + 상담 버튼(오른쪽) */
+.header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+.header__call { padding: 10px 18px; font-size: 14px; }
+
+/* 로고: 테두리 박스 "D·LAB" + 옆 글씨 */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  text-decoration: none;
+}
+.logo:hover { color: #fff; }
+.logo__mark {
+  border: 3px solid #fff;
+  padding: 2px 10px;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+.logo__text { font-size: 15px; color: var(--text-on-dark); }
+
+/* 4-2. 아랫줄: 메뉴 탭 */
+.tabs { border-top: 1px solid #333; }        /* 로고 줄과 탭 줄 사이 구분선 */
+.tabs__list {
+  display: flex;
+  list-style: none;
+  margin: 0 auto;
+}
+.tabs__list li { flex: 1; }                  /* PC: 탭 6개가 같은 너비로 나눠 가짐 */
+.tab {
+  display: block;
+  text-align: center;
+  padding: 16px 8px 13px;
+  color: var(--text-on-dark);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;      /* 선택 표시용 자리 */
+  white-space: nowrap;
+}
+.tab:hover { color: #fff; background: #262626; }
+
+/* 지금 보고 있는 페이지 탭 — js/main.js가 is-active를 붙여 줌 */
+.tab.is-active {
+  color: #fff;
+  font-weight: 700;
+  border-bottom-color: var(--orange);
+}
+
+
+/* ---------------------------------------------------------
+   5. 히어로 (페이지 맨 위 큰 제목 영역)
+   --------------------------------------------------------- */
+
+/* 홈 화면 큰 히어로 */
+.hero { background: var(--black); color: #fff; padding: 80px 0 96px; }
+.hero__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 48px;
+}
+.hero__text { flex: 1 1 560px; min-width: 0; }
+.hero__bar { width: 56px; height: 6px; background: var(--orange); margin-bottom: 28px; } /* 제목 위 주황 막대 */
+.hero__title {
+  font-size: 52px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
+}
+.hero__title em { font-style: normal; color: var(--orange-light); }  /* 제목 속 주황 강조 단어 */
+.hero__desc { font-size: 18px; color: var(--text-on-dark); max-width: 560px; }
+
+/* 히어로 오른쪽 상담 카드 */
+.contact-card { flex: 0 1 320px; border: 1px solid #444; padding: 28px; }
+.contact-card__label { font-size: 14px; color: var(--text-on-dark); margin-bottom: 8px; }
+.contact-card__tel {
+  display: block;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+.contact-card__tel:hover { color: var(--orange-light); }
+.contact-card .btn { display: block; text-align: center; }
+
+/* 하위 페이지(프로그램 등) 작은 히어로 */
+.page-hero { background: var(--black); color: #fff; padding: 64px 0 72px; }
+.page-hero__title { font-size: 40px; font-weight: 700; margin-bottom: 12px; }
+.page-hero__desc { color: var(--text-on-dark); font-size: 17px; }
+
+
+/* ---------------------------------------------------------
+   6. 섹션별 구성 요소
+   --------------------------------------------------------- */
+
+/* 6-1. 홈: 인스타 홍보 문구 띠 */
+.slogans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.slogan {
+  background: var(--black);
+  color: #fff;
+  padding: 32px 28px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.slogan em { font-style: normal; color: var(--orange-light); }
+
+/* 6-2. 테두리 격자 카드 (프로그램 목록) */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  border-top: 3px solid var(--black);   /* 위쪽 굵은 검정 선 = C안 특징 */
+  border-left: 1px solid var(--line);
+}
+.grid-card {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 32px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+/* 카드가 4개일 때 2칸씩 배치 (3칸이면 마지막 줄에 1개만 남아서) */
+.grid-cards--2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+
+a.grid-card:hover { background: #FFF8F5; color: inherit; }  /* 링크 카드에 마우스 올렸을 때 */
+.grid-card h3 { font-size: 21px; margin-bottom: 10px; }
+.grid-card p { color: var(--text-sub); }
+
+/* 6-3. 소식 카드 (사진 + 제목) */
+.news-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));   /* PC에서 한 줄에 3개 */
+  gap: 24px;
+}
+.news-card__img {                          /* 소식 카드 사진 — 4:5 비율로 잘라 맞춤 */
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #F2EFED;
+}
+.news-card__title { font-weight: 700; margin-top: 14px; }
+.news-card__meta { font-size: 14px; color: var(--text-sub); margin-top: 4px; }
+
+/* 6-4. 성장 단계 카드 (STEP 1~3) */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.step { background: #fff; padding: 32px; border-top: 6px solid var(--orange-pale); }
+.step:nth-child(2) { border-top-color: #EE7A52; }        /* 2단계는 조금 진하게 */
+.step:nth-child(3) { border-top-color: var(--orange-deep); } /* 3단계는 가장 진하게 */
+.step h3 { font-size: 22px; margin-bottom: 10px; }
+.step p { color: var(--text-sub); }
+.step ul { margin: 14px 0 0; padding-left: 18px; color: var(--text-sub); }
+
+/* 6-5. 연구반 진행 과정 (번호가 붙은 가로 흐름) */
+.process {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;                   /* 01, 02 … 자동 번호 */
+}
+.process li {
+  counter-increment: step;
+  padding: 24px 20px;
+  border-left: 1px solid var(--line);
+}
+.process li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+/* 6-6. 교습비 표 */
+.table-wrap { overflow-x: auto; }       /* 휴대폰에서 표가 넘치면 가로 스크롤 */
+.price-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  border-top: 3px solid var(--black);
+}
+.price-table th,
+.price-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.price-table th { background: var(--bg-gray); font-size: 14px; }
+.price-table td.num { text-align: right; white-space: nowrap; }  /* 금액은 오른쪽 정렬 */
+.note { font-size: 14px; color: var(--text-sub); margin-top: 16px; }
+
+/* 6-7. 연도별 수상 내역 (접고 펼치는 목록) */
+.year-list details {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+.year-list details:last-child { border-bottom: 1px solid var(--line); }
+.year-list summary {
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;                        /* 기본 삼각형 숨김 */
+  display: flex;
+  justify-content: space-between;
+}
+.year-list summary::-webkit-details-marker { display: none; }
+.year-list summary::after { content: '+'; color: var(--orange); }      /* 닫혔을 때 + */
+.year-list details[open] summary::after { content: '−'; }               /* 열렸을 때 − */
+.year-list ul { margin: 16px 0 0; padding-left: 20px; color: var(--text-sub); }
+.year-list li { margin-bottom: 6px; }
+.year-list li strong { color: var(--text); }
+
+/* 6-8. 오시는 길 / 운영시간 */
+.visit { display: flex; flex-wrap: wrap; gap: 48px; }
+.visit > div { flex: 1 1 400px; min-width: 0; }
+.visit__addr { font-size: 18px; margin-bottom: 8px; }
+.visit__tel { font-size: 28px; font-weight: 700; color: var(--orange-light); text-decoration: none; }
+.hours {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  row-gap: 12px;
+  margin: 0;
+}
+.hours dt { font-weight: 700; }
+.hours dd { margin: 0; }
+.hours .off { color: var(--orange-light); }   /* 휴무일 표시 */
+.section:not(.section--dark) .hours .off { color: var(--orange-deep); }
+
+/* 링크 버튼 묶음 (지도·카카오채널 등) */
+.link-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+
+/* ---------------------------------------------------------
+   7. 푸터 (맨 아래 학원 정보) — 모든 페이지 공통
+   --------------------------------------------------------- */
+.footer { background: var(--black-deep); color: #A8A8A8; padding: 40px 0; font-size: 13px; }
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.footer strong { color: #fff; }
+.footer a { color: #A8A8A8; }
+
+
+/* ---------------------------------------------------------
+   8. 모바일 (화면 폭 768px 이하일 때만 적용)
+   --------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* 탭이 화면보다 길면 옆으로 밀어서 보기 (스크롤바는 숨김) */
+  .tabs__list { overflow-x: auto; scrollbar-width: none; padding: 0; }
+  .tabs__list::-webkit-scrollbar { display: none; }
+  .tabs__list li { flex: 0 0 auto; }
+  .tab { padding: 14px 16px 11px; font-size: 15px; }
+  .logo__text { display: none; }             /* 좁은 화면에서는 로고 옆 글씨 숨김 */
+
+  .hero { padding: 56px 0 64px; }
+  .hero__title { font-size: 34px; }
+  .page-hero__title { font-size: 30px; }
+  .section { padding: 64px 0; }
+  .section-title { font-size: 27px; }
+  .grid-cards, .grid-cards--2 { grid-template-columns: 1fr; }
+}
